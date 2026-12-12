@@ -7,7 +7,7 @@ root = Path(".")
 
 folders = [
     "app/api",
-    "app/core"
+    "app/core",
     "app/rag",
     "app/services",
     "data",
