@@ -1,6 +1,8 @@
-from app.core.config import get_settings
+from app.services.ingestion import load_file, chunk_documents
+from pathlib import Path
+from app.rag.vectorstore import add_documents
 
-settings = get_settings()
+docs = load_file(Path("data/sample kb/company_it_handbook.md"))
+chunks = chunk_documents(docs)
 
-print(f"App Name: {settings.app_name}")
-print(f"Top K: {settings.top_k}")
+add_documents(chunks)
